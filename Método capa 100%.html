@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>REDCORE SENSI | Métodos iOS Free Fire</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --black:#030303;
+  --black2:#080808;
+  --card:#111111;
+  --card2:#171717;
+  --red:#e10600;
+  --red2:#ff2a1f;
+  --darkred:#7a0000;
+  --white:#f5f5f5;
+  --muted:#9b9b9b;
+  --line:rgba(255,255,255,.10);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:
+    linear-gradient(135deg,rgba(225,6,0,.16),transparent 30%),
+    radial-gradient(circle at 75% 15%,rgba(255,42,31,.20),transparent 28%),
+    linear-gradient(180deg,#020202,#090909 45%,#030303);
+  color:var(--white);
+  font-family:"Inter",Arial,sans-serif;
+}
+a{text-decoration:none;color:inherit}
+header{
+  position:sticky;
+  top:0;
+  z-index:50;
+  padding:18px 7%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  background:rgba(3,3,3,.92);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.logo{
+  font-family:"Archivo Black",Arial,sans-serif;
+  letter-spacing:-1px;
+  font-size:28px;
+  color:var(--white);
+}
+.logo span{color:var(--red2)}
+nav{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+nav a{
+  color:#d7d7d7;
+  font-size:13px;
+  font-weight:800;
+  text-transform:uppercase;
+  letter-spacing:.6px;
+}
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  padding:15px 20px;
+  border-radius:6px;
+  border:1px solid transparent;
+  background:var(--red);
+  color:white;
+  font-weight:900;
+  text-transform:uppercase;
+  letter-spacing:.5px;
+  cursor:pointer;
+  transition:.2s ease;
+  box-shadow:8px 8px 0 rgba(122,0,0,.45);
+}
+.btn:hover{
+  transform:translate(-2px,-2px);
+  box-shadow:11px 11px 0 rgba(122,0,0,.55);
+  filter:brightness(1.08);
+}
+.btn.dark{
+  background:#111;
+  border-color:#333;
+  box-shadow:8px 8px 0 rgba(255,255,255,.06);
+}
+.btn.outline{
+  background:transparent;
+  border-color:rgba(255,255,255,.24);
+  box-shadow:none;
+}
+.btn.full{width:100%}
+.hero{
+  min-height:88vh;
+  padding:86px 7% 60px;
+  display:grid;
+  grid-template-columns:1.05fr .95fr;
+  gap:48px;
+  align-items:center;
+}
+.kicker{
+  display:inline-block;
+  padding:9px 12px;
+  border-left:4px solid var(--red);
+  background:rgba(225,6,0,.12);
+  color:#fff;
+  font-size:12px;
+  font-weight:900;
+  text-transform:uppercase;
+  letter-spacing:1.4px;
+}
+.hero h1{
+  font-family:"Archivo Black",Arial,sans-serif;
+  font-size:74px;
+  line-height:.92;
+  letter-spacing:-3px;
+  margin:22px 0 18px;
+  text-transform:uppercase;
+}
+.hero h1 span{
+  color:var(--red2);
+  text-shadow:0 0 30px rgba(225,6,0,.45);
+}
+.hero p{
+  color:var(--muted);
+  font-size:18px;
+  line-height:1.65;
+  max-width:680px;
+}
+.hero-actions{
+  display:flex;
+  gap:14px;
+  flex-wrap:wrap;
+  margin-top:28px;
+}
+.price-strip{
+  display:grid;
+  grid-template-columns:auto 1fr;
+  gap:18px;
+  align-items:center;
+  margin:28px 0;
+  padding:16px;
+  background:#0c0c0c;
+  border:1px solid var(--line);
+  border-left:6px solid var(--red);
+}
+.price{
+  font-family:"Archivo Black",Arial,sans-serif;
+  font-size:52px;
+  color:var(--red2);
+}
+.price-strip small{
+  color:var(--muted);
+  font-weight:700;
+  text-transform:uppercase;
+}
+.visual{
+  border:1px solid var(--line);
+  background:
+    linear-gradient(rgba(0,0,0,.25),rgba(0,0,0,.75)),
+    url('https://images.unsplash.com/photo-1542751110-97427bbecf20?auto=format&fit=crop&w=1300&q=80');
+  background-size:cover;
+  background-position:center;
+  min-height:520px;
+  position:relative;
+  clip-path:polygon(0 0,100% 0,100% 88%,88% 100%,0 100%);
+}
+.visual::before{
+  content:"iOS / IPHONE";
+  position:absolute;
+  top:22px;
+  right:22px;
+  background:var(--red);
+  padding:12px 14px;
+  font-weight:900;
+  letter-spacing:1px;
+}
+.visual::after{
+  content:"CAPA • UMP • XM8";
+  position:absolute;
+  left:26px;
+  bottom:28px;
+  font-family:"Archivo Black",Arial,sans-serif;
+  font-size:38px;
+  max-width:360px;
+}
+.section{
+  padding:62px 7%;
+}
+.title{
+  display:flex;
+  justify-content:space-between;
+  align-items:end;
+  gap:24px;
+  margin-bottom:28px;
+}
+.title h2{
+  font-family:"Archivo Black",Arial,sans-serif;
+  font-size:46px;
+  line-height:.95;
+  margin:0;
+  letter-spacing:-1.5px;
+  text-transform:uppercase;
+}
+.title p{color:var(--muted);max-width:620px;line-height:1.6}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+}
+.card{
+  background:linear-gradient(145deg,#151515,#090909);
+  border:1px solid var(--line);
+  padding:26px;
+  min-height:270px;
+  position:relative;
+  overflow:hidden;
+}
+.card::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(135deg,rgba(225,6,0,.14),transparent 45%);
+  pointer-events:none;
+}
+.card .num{
+  font-family:"Archivo Black",Arial,sans-serif;
+  color:var(--red2);
+  font-size:44px;
+  opacity:.95;
+}
+.card h3{
+  font-size:24px;
+  margin:20px 0 10px;
+  text-transform:uppercase;
+}
+.card p{color:var(--muted);line-height:1.6}
+.options{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+}
+.option{
+  background:#0a0a0a;
+  border:1px solid var(--line);
+  padding:24px;
+}
+.option.featured{
+  border-color:rgba(225,6,0,.8);
+  box-shadow:0 0 0 1px rgba(225,6,0,.5),0 30px 80px rgba(225,6,0,.12);
+}
+.option h3{
+  font-family:"Archivo Black",Arial,sans-serif;
+  font-size:28px;
+  margin:0;
+  text-transform:uppercase;
+}
+.option .value{
+  font-family:"Archivo Black",Arial,sans-serif;
+  font-size:44px;
+  color:var(--red2);
+  margin:18px 0;
+}
+.list{list-style:none;margin:20px 0;padding:0}
+.list li{
+  padding:12px 0;
+  border-bottom:1px solid rgba(255,255,255,.08);
+  color:#d0d0d0;
+}
+.list li::before{
+  content:"■ ";
+  color:var(--red2);
+}
+.banner{
+  margin:50px 7%;
+  padding:46px;
+  background:
+    linear-gradient(90deg,rgba(0,0,0,.92),rgba(122,0,0,.70)),
+    url('https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=1400&q=80');
+  background-size:cover;
+  background-position:center;
+  border:1px solid var(--line);
+}
+.banner h2{
+  font-family:"Archivo Black",Arial,sans-serif;
+  font-size:52px;
+  line-height:.95;
+  text-transform:uppercase;
+  letter-spacing:-1.5px;
+  margin:0 0 16px;
+  max-width:900px;
+}
+.banner h2 span{color:var(--red2)}
+.banner p{
+  color:#d2d2d2;
+  font-size:18px;
+  max-width:680px;
+  line-height:1.6;
+}
+.feedbacks{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+}
+.feedback{
+  background:#0b0b0b;
+  border:1px solid var(--line);
+  padding:24px;
+}
+.feedback b{color:var(--red2)}
+.stars{color:var(--red2);letter-spacing:3px;font-size:18px}
+footer{
+  padding:36px 7%;
+  border-top:1px solid var(--line);
+  background:#020202;
+  color:#999;
+  display:flex;
+  justify-content:space-between;
+  gap:20px;
+  flex-wrap:wrap;
+}
+.float{
+  position:fixed;
+  right:18px;
+  bottom:18px;
+  z-index:60;
+}
+@media(max-width:950px){
+  header{flex-direction:column;align-items:flex-start}
+  .hero,.grid,.options,.feedbacks{grid-template-columns:1fr}
+  .hero h1{font-size:48px;letter-spacing:-1px}
+  .visual{min-height:330px}
+  .title{display:block}
+  .banner h2{font-size:36px}
+}
+
+.popup-whats{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.76);
+  z-index:200;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+}
+.popup-box{
+  width:min(420px,100%);
+  background:linear-gradient(145deg,#161616,#070707);
+  border:1px solid rgba(255,255,255,.15);
+  border-left:6px solid var(--red);
+  padding:28px;
+  position:relative;
+  box-shadow:0 30px 90px rgba(0,0,0,.6);
+}
+.popup-box h3{
+  font-family:"Archivo Black",Arial,sans-serif;
+  font-size:28px;
+  margin:0 0 12px;
+  text-transform:uppercase;
+}
+.popup-box p{
+  color:var(--muted);
+  line-height:1.6;
+}
+.popup-close{
+  position:absolute;
+  right:12px;
+  top:10px;
+  background:transparent;
+  color:white;
+  border:none;
+  font-size:28px;
+  cursor:pointer;
+}
+
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">RED<span>CORE</span></div>
+  <nav>
+    <a href="#metodos">Métodos</a>
+    <a href="#pacotes">Pacotes</a>
+    <a href="#feedbacks">Feedbacks</a>
+    <a class="btn" href="https://wa.me/5592992107232?text=Olá%2C%20vim%20pelo%20site%20REDCORE%20e%20quero%20comprar%20o%20método%2Fsensi%20por%20R%24%2019%2C99.%20Pode%20me%20passar%20as%20informações%3F" target="_blank">Comprar</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <div>
+      <span class="kicker">Sensi iOS / iPhone • Free Fire</span>
+      <h1>Pare de perder <span>apostados</span>.</h1>
+      <p>
+        Método agressivo, direto e configurado para quem quer jogar com mais controle,
+        puxar capa com mais confiança e entrar nos x1, x2 e apostados com uma sensi organizada.
+      </p>
+
+      <div class="price-strip">
+        <div class="price">R$ 19,99</div>
+        <small>Métodos de capa UMP, XM8 e configuração iOS/iPhone com entrega pelo WhatsApp.</small>
+      </div>
+
+      <div class="hero-actions">
+        <a class="btn" href="https://wa.me/5592992107232?text=Olá%2C%20vim%20pelo%20site%20REDCORE%20e%20quero%20comprar%20o%20método%2Fsensi%20por%20R%24%2019%2C99.%20Pode%20me%20passar%20as%20informações%3F" target="_blank">Comprar agora</a>
+        <a class="btn outline" href="#pacotes">Ver opções</a>
+      </div>
+    </div>
+
+    <div class="visual"></div>
+  </section>
+
+  <section id="metodos" class="section">
+    <div class="title">
+      <h2>Método limpo.<br>Resultado agressivo.</h2>
+      <p>Sem visual clichê, sem promessa milagrosa. Uma apresentação profissional para vender sensi com aparência de produto premium.</p>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <div class="num">01</div>
+        <h3>Capa de UMP</h3>
+        <p>Ajuste pensado para trocação rápida, movimentação curta e puxada mais firme em combate próximo.</p>
+      </div>
+      <div class="card">
+        <div class="num">02</div>
+        <h3>Capa de XM8</h3>
+        <p>Controle para média distância, estabilidade de mira e resposta mais consistente na hora da puxada.</p>
+      </div>
+      <div class="card">
+        <div class="num">03</div>
+        <h3>iOS / iPhone</h3>
+        <p>Configuração voltada para aparelhos iPhone, priorizando fluidez, toque e controle de sensibilidade.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="pacotes" class="section">
+    <div class="title">
+      <h2>Escolha sua opção</h2>
+      <p>Botões quadrados, diretos e funcionais. Todos levam para seu WhatsApp com mensagem pronta.</p>
+    </div>
+
+    <div class="options">
+      <div class="option">
+        <h3>Sensi iPhone</h3>
+        <div class="value">R$ 19,99</div>
+        <ul class="list">
+          <li>Sensibilidade iOS</li>
+          <li>Ajuste para puxar capa</li>
+          <li>Entrega pelo WhatsApp</li>
+          <li>Suporte de configuração</li>
+        </ul>
+        <a class="btn full" href="https://wa.me/5592992107232?text=Olá%2C%20vim%20pelo%20site%20REDCORE%20e%20quero%20comprar%20o%20método%2Fsensi%20por%20R%24%2019%2C99.%20Pode%20me%20passar%20as%20informações%3F" target="_blank">Comprar sensi</a>
+      </div>
+
+      <div class="option featured">
+        <h3>Combo Apostado</h3>
+        <div class="value">R$ 39,99</div>
+        <ul class="list">
+          <li>Método UMP</li>
+          <li>Método XM8</li>
+          <li>Foco em x1 e x2</li>
+          <li>Configuração completa</li>
+        </ul>
+        <a class="btn full" href="https://wa.me/5592992107232?text=Olá%2C%20vim%20pelo%20site%20REDCORE%20e%20quero%20comprar%20o%20método%2Fsensi%20por%20R%24%2019%2C99.%20Pode%20me%20passar%20as%20informações%3F" target="_blank">Quero o combo</a>
+      </div>
+
+      <div class="option">
+        <h3>UMP + XM8</h3>
+        <div class="value">R$ 19,99</div>
+        <ul class="list">
+          <li>Capa de UMP</li>
+          <li>Capa de XM8</li>
+          <li>Ajuste de controle</li>
+          <li>Dicas rápidas</li>
+        </ul>
+        <a class="btn full" href="https://wa.me/5592992107232?text=Olá%2C%20vim%20pelo%20site%20REDCORE%20e%20quero%20comprar%20o%20método%2Fsensi%20por%20R%24%2019%2C99.%20Pode%20me%20passar%20as%20informações%3F" target="_blank">Comprar método</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="banner">
+    <h2>“Pare de perder apostados, <span>forre em qualquer ORG</span>.”</h2>
+    <p>Landing page com visual mais forte, vermelho e preto, botões retos e foco total em conversão pelo WhatsApp.</p>
+    <a class="btn" href="https://wa.me/5592992107232?text=Olá%2C%20vim%20pelo%20site%20REDCORE%20e%20quero%20comprar%20o%20método%2Fsensi%20por%20R%24%2019%2C99.%20Pode%20me%20passar%20as%20informações%3F" target="_blank">Chamar no WhatsApp</a>
+  </section>
+
+  <section id="feedbacks" class="section">
+    <div class="title">
+      <h2>Prova social</h2>
+      <p>Feedbacks curtos para passar confiança sem deixar o site poluído.</p>
+    </div>
+
+    <div class="feedbacks">
+      <div class="feedback">
+        <div class="stars">★★★★★</div>
+        <p>“A UMP ficou bem mais controlada depois do ajuste.”</p>
+        <b>Cliente iPhone</b>
+      </div>
+      <div class="feedback">
+        <div class="stars">★★★★★</div>
+        <p>“Comprei pelo WhatsApp e recebi rápido. Visual profissional.”</p>
+        <b>Jogador FF</b>
+      </div>
+      <div class="feedback">
+        <div class="stars">★★★★★</div>
+        <p>“Método da XM8 me ajudou muito nos apostados.”</p>
+        <b>Cliente REDCORE</b>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div><b>REDCORE SENSI</b><br>Métodos iOS/iPhone para Free Fire.</div>
+  <div>WhatsApp: 92 99210-7232<br>Preço: R$ 19,99</div>
+</footer>
+
+<a class="btn float" href="https://wa.me/5592992107232?text=Olá%2C%20vim%20pelo%20site%20REDCORE%20e%20quero%20comprar%20o%20método%2Fsensi%20por%20R%24%2019%2C99.%20Pode%20me%20passar%20as%20informações%3F" target="_blank">WhatsApp</a>
+
+
+<div id="popupWhats" class="popup-whats">
+  <div class="popup-box">
+    <button class="popup-close" onclick="fecharPopup()">×</button>
+    <h3>Compra segura pelo WhatsApp</h3>
+    <p>Fale direto no atendimento REDCORE, tire suas dúvidas e receba seu método por apenas <b>R$ 19,99</b>.</p>
+    <a class="btn full" href="https://wa.me/5592992107232?text=Olá%2C%20vim%20pelo%20site%20REDCORE%20e%20quero%20comprar%20o%20método%2Fsensi%20por%20R%24%2019%2C99.%20Pode%20me%20passar%20as%20informações%3F" target="_blank">Ir para o WhatsApp</a>
+  </div>
+</div>
+
+<script>
+function abrirPopup(){
+  document.getElementById("popupWhats").style.display = "flex";
+}
+function fecharPopup(){
+  document.getElementById("popupWhats").style.display = "none";
+}
+setTimeout(abrirPopup, 4500);
+
+document.querySelectorAll('a.btn').forEach(function(botao){
+  const texto = botao.textContent.toLowerCase();
+  if(texto.includes('comprar') || texto.includes('combo') || texto.includes('método') || texto.includes('whatsapp') || texto.includes('sensi')){
+    botao.href = "https://wa.me/5592992107232?text=Olá%2C%20vim%20pelo%20site%20REDCORE%20e%20quero%20comprar%20o%20método%2Fsensi%20por%20R%24%2019%2C99.%20Pode%20me%20passar%20as%20informações%3F";
+    botao.target = "_blank";
+  }
+});
+</script>
+
+</body>
+</html>
